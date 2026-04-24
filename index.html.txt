@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقع تفاعلي</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* خلفية متحركة */
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(270deg, #ff0000, #0000ff, #00ff00);
+      background-size: 600% 600%;
+      animation: moveBg 10s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveBg {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .google { background: #db4437; color: white; }
+    .facebook { background: #1877f2; color: white; }
+  </style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+  <h1>مرحبا 👋</h1>
+  <p>اضغط للدخول</p>
+
+  <button onclick="playMusic()">تشغيل الموسيقى 🎵</button><br>
+
+  <button class="google" onclick="loginGoogle()">تسجيل عبر Google</button>
+  <button class="facebook" onclick="loginFacebook()">تسجيل عبر Facebook</button>
+</div>
+
+<!-- صوت حماسي -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+function playMusic() {
+  document.getElementById('music').play();
+}
+
+function loginGoogle() {
+  window.location.href = "https://accounts.google.com/";
+}
+
+function loginFacebook() {
+  window.location.href = "https://www.facebook.com/login";
+}
+</script>
+
+</body>
+</html>
